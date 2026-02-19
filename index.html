@@ -1,15 +1,34 @@
 <!DOCTYPE html>
 <html lang="uz">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mukhtar Dev — Web Dasturchi | Bot Yaratuvchi | Frilanser</title>
-    <meta name="description" content="Professional web saytlar va Telegram botlar yaratish xizmati. Tez, sifatli va arzon narxlarda. O'zbekiston bo'ylab xizmat.">
-    <meta name="keywords" content="web dasturchi, telegram bot, sayt yaratish, O'zbekiston, frilanser">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <title>MukhtarDev — Web Dasturchi | Bot Yaratuvchi | Frilanser</title>
+    <meta name="description"
+        content="Professional web saytlar va Telegram botlar yaratish xizmati. Tez, sifatli va arzon narxlarda. O'zbekiston bo'ylab xizmat.">
+    <meta name="keywords" content="web dasturchi, telegram bot, sayt yaratish, O'zbekiston, frilanser, MukhtarDev">
+    <meta name="author" content="MukhtarDev">
+    <meta property="og:title" content="MukhtarDev — Professional Web Dasturchi">
+    <meta property="og:description" content="Web saytlar, Telegram botlar va dasturlar yaratish xizmati.">
+    <meta property="og:type" content="website">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
+
+    <!-- PRELOADER -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-logo">⚡ Mukhtar<span class="accent">Dev</span></div>
+        <div class="preloader-bar"></div>
+    </div>
+
+    <!-- CURSOR GLOW -->
+    <div class="cursor-glow" id="cursorGlow"></div>
 
     <!-- NAVBAR -->
     <nav class="navbar" id="navbar">
@@ -19,12 +38,19 @@
                 <span>Mukhtar<span class="accent">Dev</span></span>
             </a>
             <div class="nav-links" id="navLinks">
-                <a href="#services">Xizmatlar</a>
-                <a href="#portfolio">Ishlarim</a>
-                <a href="#pricing">Narxlar</a>
-                <a href="#contact" class="nav-cta">Bog'lanish</a>
+                <a href="#services" data-i18n="nav_services">Xizmatlar</a>
+                <a href="#tech" data-i18n="nav_tech">Texnologiyalar</a>
+                <a href="#portfolio" data-i18n="nav_portfolio">Ishlarim</a>
+                <a href="#pricing" data-i18n="nav_pricing">Narxlar</a>
+                <a href="#faq" data-i18n="nav_faq">FAQ</a>
+                <a href="#contact" class="nav-cta" data-i18n="nav_contact">Bog'lanish</a>
+                <div class="lang-switcher">
+                    <span class="lang-btn active" data-lang="uz">UZ</span>
+                    <span class="lang-separator">|</span>
+                    <span class="lang-btn" data-lang="ru">RU</span>
+                </div>
             </div>
-            <button class="menu-toggle" id="menuToggle">
+            <button class="menu-toggle" id="menuToggle" aria-label="Menyu">
                 <span></span><span></span><span></span>
             </button>
         </div>
@@ -32,42 +58,72 @@
 
     <!-- HERO -->
     <section class="hero" id="hero">
+        <canvas class="particles-canvas" id="particlesCanvas"></canvas>
         <div class="hero-bg">
             <div class="gradient-orb orb-1"></div>
             <div class="gradient-orb orb-2"></div>
             <div class="gradient-orb orb-3"></div>
         </div>
         <div class="hero-content">
-            <div class="hero-badge">🚀 Yangi mijozlar uchun 20% chegirma</div>
+            <div class="hero-badge">
+                <span class="badge-pulse"></span>
+                <span data-i18n="hero_badge">🚀 Yangi mijozlar uchun 20% chegirma</span>
+            </div>
             <h1>
                 <span class="line">Sizning g'oyangiz —</span>
-                <span class="line gradient-text">Mening kodiM.</span>
+                <span class="line gradient-text">Mening kod<span class="typing-cursor">i</span>M.</span>
             </h1>
-            <p class="hero-subtitle">
-                Professional <strong>web saytlar</strong>, <strong>Telegram botlar</strong> va 
+            <div class="hero-roles">
+                <span>Men </span>
+                <span class="typing-text" id="typingText"></span>
+                <span class="cursor-blink">|</span>
+            </div>
+            <p class="hero-subtitle" data-i18n="hero_subtitle">
+                Professional <strong>web saytlar</strong>, <strong>Telegram botlar</strong> va
                 <strong>dasturlar</strong> yarataman. Tez, sifatli va arzon.
             </p>
             <div class="hero-buttons">
-                <a href="#contact" class="btn btn-primary">
-                    <span>Buyurtma berish</span>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                <a href="#contact" class="btn btn-primary btn-glow">
+                    <span data-i18n="hero_btn_order">Buyurtma berish</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
                 </a>
-                <a href="#portfolio" class="btn btn-secondary">Ishlarimni ko'rish</a>
+                <a href="#portfolio" class="btn btn-secondary">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    <span data-i18n="hero_btn_portfolio">Ishlarimni ko'rish</span>
+                </a>
             </div>
             <div class="hero-stats">
                 <div class="stat">
                     <span class="stat-num" data-count="50">0</span>+
-                    <span class="stat-label">Loyihalar</span>
+                    <span class="stat-label" data-i18n="hero_stats_projects">Loyihalar</span>
                 </div>
+                <div class="stat-divider"></div>
                 <div class="stat">
                     <span class="stat-num" data-count="40">0</span>+
-                    <span class="stat-label">Mijozlar</span>
+                    <span class="stat-label" data-i18n="hero_stats_clients">Mijozlar</span>
                 </div>
+                <div class="stat-divider"></div>
                 <div class="stat">
                     <span class="stat-num" data-count="2">0</span>+
-                    <span class="stat-label">Yillik tajriba</span>
+                    <span class="stat-label" data-i18n="hero_stats_exp">Yillik tajriba</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-num" data-count="99">0</span>%
+                    <span class="stat-label" data-i18n="hero_stats_sat">Mamnuniyat</span>
                 </div>
             </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="mouse">
+                <div class="mouse-wheel"></div>
+            </div>
+            <span>Pastga suring</span>
         </div>
     </section>
 
@@ -80,42 +136,173 @@
                 <p>Har qanday murakkablikdagi loyihalarni qisqa muddatda bajaraman</p>
             </div>
             <div class="services-grid">
-                <div class="service-card" data-aos="fade-up">
+                <div class="service-card" data-tilt>
+                    <div class="service-glow"></div>
                     <div class="service-icon">🤖</div>
                     <h3>Telegram Bot</h3>
                     <p>Avtomatik sotuvchi, CRM, o'yin, admin panel — har qanday bot</p>
                     <ul class="service-features">
-                        <li>✓ 24/7 ishlaydi</li>
-                        <li>✓ To'lov tizimi</li>
-                        <li>✓ Admin panel</li>
-                        <li>✓ Bepul hosting</li>
+                        <li><span class="check">✓</span> 24/7 ishlaydi</li>
+                        <li><span class="check">✓</span> To'lov tizimi</li>
+                        <li><span class="check">✓</span> Admin panel</li>
+                        <li><span class="check">✓</span> Bepul hosting</li>
                     </ul>
                     <span class="service-price">300 ming so'mdan</span>
                 </div>
-                <div class="service-card featured" data-aos="fade-up" data-aos-delay="100">
+                <div class="service-card featured" data-tilt>
+                    <div class="service-glow"></div>
                     <div class="popular-badge">⭐ Eng mashhur</div>
                     <div class="service-icon">🌐</div>
                     <h3>Web Sayt</h3>
                     <p>Landing page, internet do'kon, portfolio, korporativ sayt</p>
                     <ul class="service-features">
-                        <li>✓ Mobil moslashgan</li>
-                        <li>✓ Zamonaviy dizayn</li>
-                        <li>✓ SEO optimizatsiya</li>
-                        <li>✓ Tez yuklanish</li>
+                        <li><span class="check">✓</span> Mobil moslashgan</li>
+                        <li><span class="check">✓</span> Zamonaviy dizayn</li>
+                        <li><span class="check">✓</span> SEO optimizatsiya</li>
+                        <li><span class="check">✓</span> Tez yuklanish</li>
                     </ul>
                     <span class="service-price">500 ming so'mdan</span>
                 </div>
-                <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="service-card" data-tilt>
+                    <div class="service-glow"></div>
                     <div class="service-icon">📱</div>
                     <h3>Web Ilova</h3>
                     <p>CRM tizimi, dashboard, boshqaruv paneli, SaaS</p>
                     <ul class="service-features">
-                        <li>✓ Real-time</li>
-                        <li>✓ API integratsiya</li>
-                        <li>✓ Ma'lumotlar bazasi</li>
-                        <li>✓ Xavfsizlik</li>
+                        <li><span class="check">✓</span> Real-time</li>
+                        <li><span class="check">✓</span> API integratsiya</li>
+                        <li><span class="check">✓</span> Ma'lumotlar bazasi</li>
+                        <li><span class="check">✓</span> Xavfsizlik</li>
                     </ul>
                     <span class="service-price">800 ming so'mdan</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="tech-stack" id="tech">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Texnologiyalar</span>
+                <h2>Nimalar bilan <span class="gradient-text">ishlayman?</span></h2>
+                <p>Zamonaviy va ishonchli texnologiyalar bilan ishlayman</p>
+            </div>
+            <div class="tech-grid">
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 128 128" width="48" height="48">
+                            <path fill="#E44D26"
+                                d="M19.037 113.876L9.032 1.661h109.936l-10.016 112.198-45.019 12.48z" />
+                            <path fill="#F16529" d="M64 116.8l36.378-10.086 8.559-95.878H64z" />
+                            <path fill="#EBEBEB"
+                                d="M64 52.455H45.788L44.53 38.361H64V24.599H29.489l.33 3.692 3.382 37.927H64zm0 35.743l-.061.017-15.327-4.14-.979-10.975H33.816l1.928 21.609 28.193 7.826.063-.017z" />
+                            <path fill="#fff"
+                                d="M63.952 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z" />
+                        </svg>
+                    </div>
+                    <span>HTML5</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 128 128" width="48" height="48">
+                            <path fill="#1572B6" d="M19.67 113.876L9.665 1.661h109.936l-10.02 112.198-45.252 12.48z" />
+                            <path fill="#33A9DC" d="M64.268 116.8l36.378-10.086 8.559-95.878h-44.937z" />
+                            <path fill="#EBEBEB"
+                                d="M64.268 52.455H45.788l-1.258-14.094h19.738V24.599H29.489l.33 3.692 3.382 37.927h31.067zm0 35.743l-.061.017-15.327-4.14-.979-10.975H34.084l1.928 21.609 28.193 7.826.063-.017z" />
+                            <path fill="#fff"
+                                d="M64.225 52.455v13.763h16.947l-1.597 17.849-15.35 4.143v14.319l28.215-7.82.207-2.325 3.234-36.233.335-3.696h-3.708zm0-27.856v13.762h33.244l.276-3.092.628-6.978.329-3.692z" />
+                        </svg>
+                    </div>
+                    <span>CSS3</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 128 128" width="48" height="48">
+                            <path fill="#F0DB4F" d="M1.408 1.408h125.184v125.185H1.408z" />
+                            <path fill="#323330"
+                                d="M116.347 96.736c-.917-5.711-4.641-10.508-15.672-14.981-3.832-1.761-8.104-3.022-9.377-5.926-.452-1.69-.512-2.642-.226-3.665.821-3.32 4.784-4.355 7.925-3.403 2.023.678 3.938 2.237 5.093 4.724 5.402-3.498 5.391-3.475 9.163-5.879-1.381-2.141-2.118-3.129-3.022-4.045-3.249-3.629-7.676-5.498-14.756-5.355l-3.688.477c-3.534.893-6.902 2.748-8.877 5.235-5.926 6.724-4.236 18.492 2.975 23.335 7.104 5.332 17.54 6.545 18.873 11.531 1.297 6.104-4.486 8.08-10.234 7.378-4.236-.881-6.592-3.034-9.139-6.949l-9.56 5.505c1.095 2.427 2.332 3.547 4.148 5.711 8.703 8.857 30.264 8.394 34.145-4.986 1.425-4.812.107-11.061-5.048-14.707zM77.722 32.907H67.335c0 9.846-.048 19.65-.048 29.514 0 6.28.335 12.033-.381 13.79-1.179 3.656-4.236 4.607-7.01 4.045-2.819-.57-4.236-2.332-5.878-4.26l-9.56 5.879c1.594 3.225 3.94 5.998 6.985 7.804 4.522 2.689 10.596 3.559 17.001 2.068 4.153-1.263 7.736-3.937 9.604-8.104 2.689-5.474 2.118-12.15 2.095-19.543.048-10.272.012-20.547.012-30.838l-.433-.355z" />
+                        </svg>
+                    </div>
+                    <span>JavaScript</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 128 128" width="48" height="48">
+                            <path fill="#3776AB"
+                                d="M49.33 62h29.159C86.606 62 93 55.132 93 46.981V19.183c0-7.912-6.632-13.856-14.555-15.176-5.014-.835-10.195-1.215-15.187-1.191-4.99.023-9.612.448-13.805 1.191C37.098 6.188 35 10.758 35 19.183V30h29v4H23.776c-8.484 0-15.914 5.108-18.237 14.811-2.681 11.12-2.8 18.062 0 29.674C7.473 86.746 13.321 92 21.813 92H31V79.969c0-9.642 8.335-18.139 18.33-17.969zM48 28c-2.972 0-5.38-2.466-5.38-5.507S45.028 17 48 17c2.96 0 5.38 2.452 5.38 5.493S50.96 28 48 28z" />
+                            <path fill="#FFD845"
+                                d="M91.682 28H93V40.031c0 10.085-8.618 18.139-18.33 17.969H45.508C37.553 58 30 64.632 30 72.681v27.8c0 7.912 6.879 12.564 14.555 14.853 9.192 2.739 17.999 3.233 29.014 0C80.124 113.396 83 108.785 83 100.481V92H54v-4h39.343c8.484 0 11.647-5.927 14.419-14.811 2.862-9.145 2.742-17.952 0-29.674C105.21 35.155 99.666 28 91.682 28zM79.67 101c2.972 0 5.38 2.452 5.38 5.493s-2.408 5.507-5.38 5.507-5.38-2.466-5.38-5.507S76.698 101 79.67 101z" />
+                        </svg>
+                    </div>
+                    <span>Python</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 128 128" width="48" height="48">
+                            <path fill="#83CD29"
+                                d="M112.771 30.334L68.674 4.729c-2.781-1.584-6.402-1.584-9.205 0L14.901 30.334C12.031 31.985 10 35.088 10 38.407v51.142c0 3.319 2.084 6.423 4.954 8.083l11.775 6.688c5.628 2.772 7.617 2.772 10.178 2.772 8.333 0 13.093-5.039 13.093-13.828v-50.49c0-.713-.371-1.774-1.071-1.774h-5.623c-.712 0-2.306 1.061-2.306 1.774v50.49c0 3.896-3.524 7.773-10.11 4.48L18.723 91.6c-.466-.266-.694-.769-.694-1.339V38.407c0-.572.227-1.145.694-1.411l44.097-25.534c.395-.266 1.065-.266 1.461 0l44.166 25.534c.458.266.694.907.694 1.411v51.142 0l-44.1-.694c-.012.001 0-.694-.694L64 87.854l-1.85-1.069-9.12 5.313c-.912.529-1.174.632-2.084.947-1.037.373-2.062.477-3.062.477-5.71 0-9.054-2.638-9.054-7.247v-1.776H44.6v1.776c0 9.286 5.003 14.7 13.867 14.7 2.704 0 5.26-.432 7.966-2.167l10.545-6.125c1.37-.781 2.205-2.274 2.205-3.854V57.656c0-1.561-.766-3.023-2.084-3.854l-10.661-6.14c-1.295-.77-3.064-.77-4.38 0l-10.662 6.14c-1.366.781-2.084 2.293-2.084 3.854V73.12l6.2 3.593V61.5l8.578-4.918 8.578 4.918v20.862l-8.578 4.918" />
+                        </svg>
+                    </div>
+                    <span>Node.js</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 128 128" width="48" height="48">
+                            <path fill="#0088cc"
+                                d="M64 0C28.654 0 0 28.654 0 64s28.654 64 64 64 64-28.654 64-64S99.346 0 64 0zm27.136 45.573c-.395 4.137-1.485 10.048-2.97 17.731l-4.263 17.911c-.611 2.577-1.808 3.599-3.564 3.719-3.25.222-5.707-2.275-8.832-4.21-4.893-3.033-7.657-4.921-12.41-7.882-5.493-3.424-1.93-5.306.955-8.383.646-.673 11.887-10.893 12.108-11.819.028-.116.053-.548-.204-.776s-.636-.15-.908-.088c-.386.087-6.535 4.151-18.444 12.196-1.745 1.199-3.324 1.783-4.739 1.753-1.56-.033-4.562-.882-6.793-1.607-2.739-.89-4.913-1.36-4.725-2.873.098-.788 1.173-1.593 3.226-2.416 12.643-5.505 21.076-9.134 25.298-10.888 12.05-5.014 14.554-5.886 16.18-5.913.359-.006 1.162.083 1.683.506.439.357.56.836.618 1.174.058.338.13 1.107.073 1.708z" />
+                        </svg>
+                    </div>
+                    <span>Telegram API</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 128 128" width="48" height="48">
+                            <path fill="#F58220"
+                                d="M126.67 98.44c-4.56 1.16-7.38.05-9.91-3.75-5.68-8.51-11.95-16.63-18-24.9-.78-1.07-1.59-2.12-2.6-3.45C89.33 76.34 82.76 86.22 76.18 96.28c-2.42 3.71-5.18 5.08-9.55 3.7L93.07 64.1 67.57 29.07c4.09-.88 7.07-.13 9.47 3.57 5.78 8.89 11.96 17.53 18.15 26.64 6.28-9.13 12.42-17.88 18.3-26.83 2.34-3.57 5.05-4.67 9.18-3.42L110.65 45.8c-2.64 3.81-5.48 7.5-7.88 11.44-1.55 2.54-1.36 5.29.29 7.78 3.78 5.74 7.38 11.6 11.77 18.53l12.35-18.17c4.29.92 7.42.29 9.49-3.94z" />
+                            <path fill="#000"
+                                d="M1.33 61.74c.72-3.61 1.2-7.29 2.2-10.83 6-21.43 30.6-30.34 47.5-17.06C60.93 42 64.92 53.8 63.28 68.57c-17.53 0-35.07.05-52.6-.05C6.97 68.5 3.7 66.65 1.77 63.2c-.15-.27-.29-.55-.44-.82z" />
+                            <path fill="#000"
+                                d="M1.33 61.74c.44 1.1.82 2.22 1.33 3.28 2.78 5.75 7.81 7.84 13.51 3.56 3.27-2.46 6.04-5.68 8.89-8.67 5.26-5.53 10.12-11.46 15.72-16.58C48.73 36.7 57.87 36.23 66.57 42c3.83 2.54 6.4 6.46 8.16 10.68-4.56 1.16-7.38.05-9.91-3.75-5.07-7.59-10.53-14.88-16-22.54L1.33 61.74z" />
+                        </svg>
+                    </div>
+                    <span>MongoDB</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <svg viewBox="0 0 128 128" width="48" height="48">
+                            <path fill="#764ABC"
+                                d="M88.69 88.11c-9.03-.42-15.3-5.27-17.19-13.34-.43-1.83-1.09-2.93-2.91-3.82-2.12-1.03-3.53-2.84-4.42-5.04-.63-1.56-1.39-2.38-3.2-2.48-3.32-.18-5.39-2.41-6.42-5.47-1.33-3.95-1.41-8.06-.86-12.17.91-6.82 4.93-11.22 10.51-14.69 1.16-.72 2.55-1.04 3.83-1.55.37-.15.9-.12 1.06-.38 2.12-3.47 5.46-4.76 9.25-4.81 6.79-.08 12.34 2.67 16.65 7.66 3.3 3.83 4.93 8.39 5.57 13.34.12.92.39 1.49 1.25 1.9 5.41 2.59 8.36 7.15 9.59 12.79.1.45.27.88.44 1.43.45-.36.83-.59 1.14-.9 3.34-3.29 6.64-6.62 10.01-9.87 1.37-1.32 1.89-2.72 1.54-4.6-1.38-7.39-4.78-13.8-10.34-19.01-6.69-6.27-14.73-9.55-23.85-10.16-7.54-.51-14.62 1.14-21.09 5.01-8.92 5.34-14.59 12.95-17.04 23.01-1.78 7.32-1.04 14.47 2.09 21.31.93 2.04.93 3.72-.27 5.59-1.52 2.39-2.32 5.06-2.64 7.91-.59 5.33 1.17 9.84 4.89 13.66 4.3 4.41 9.65 6.46 15.77 6.38 1.59-.02 3.17-.35 4.76-.54-.35-.55-.58-1.14-.97-1.62-2.13-2.59-3.41-5.57-3.67-8.93-.35-4.54.89-8.61 3.64-12.22.93-1.22 1.86-2.44 2.69-3.54z" />
+                            <circle fill="#764ABC" cx="64" cy="64" r="60" opacity=".2" />
+                            <path fill="#764ABC"
+                                d="M64 4C30.86 4 4 30.86 4 64s26.86 60 60 60 60-26.86 60-60S97.14 4 64 4zm0 116C32.97 120 8 95.03 8 64S32.97 8 64 8s56 24.97 56 56-24.97 56-56 56z" />
+                        </svg>
+                    </div>
+                    <span>Git</span>
+                </div>
+            </div>
+            <div class="tech-marquee">
+                <div class="marquee-track">
+                    <span>HTML5</span><span>•</span>
+                    <span>CSS3</span><span>•</span>
+                    <span>JavaScript</span><span>•</span>
+                    <span>Python</span><span>•</span>
+                    <span>Node.js</span><span>•</span>
+                    <span>Telegram API</span><span>•</span>
+                    <span>MongoDB</span><span>•</span>
+                    <span>React</span><span>•</span>
+                    <span>PostgreSQL</span><span>•</span>
+                    <span>Docker</span><span>•</span>
+                    <span>HTML5</span><span>•</span>
+                    <span>CSS3</span><span>•</span>
+                    <span>JavaScript</span><span>•</span>
+                    <span>Python</span><span>•</span>
+                    <span>Node.js</span><span>•</span>
+                    <span>Telegram API</span><span>•</span>
+                    <span>MongoDB</span><span>•</span>
+                    <span>React</span><span>•</span>
+                    <span>PostgreSQL</span><span>•</span>
+                    <span>Docker</span><span>•</span>
                 </div>
             </div>
         </div>
@@ -135,10 +322,16 @@
                         <div class="portfolio-overlay">
                             <span class="portfolio-tag">Telegram Bot</span>
                         </div>
+                        <div class="portfolio-hover-content">
+                            <span class="portfolio-view">Ko'rish →</span>
+                        </div>
                     </div>
                     <div class="portfolio-info">
                         <h3>🤖 Avtomatik sotuvchi bot</h3>
                         <p>To'lov tizimi, katalog, admin panel — 1000+ foydalanuvchi</p>
+                        <div class="portfolio-tags">
+                            <span>Python</span><span>Telegram API</span><span>PostgreSQL</span>
+                        </div>
                     </div>
                 </div>
                 <div class="portfolio-card">
@@ -146,10 +339,16 @@
                         <div class="portfolio-overlay">
                             <span class="portfolio-tag">Web Sayt</span>
                         </div>
+                        <div class="portfolio-hover-content">
+                            <span class="portfolio-view">Ko'rish →</span>
+                        </div>
                     </div>
                     <div class="portfolio-info">
                         <h3>🛒 Internet do'kon</h3>
                         <p>Kiyim-kechak do'koni — buyurtma, to'lov, yetkazib berish</p>
+                        <div class="portfolio-tags">
+                            <span>HTML/CSS</span><span>JavaScript</span><span>Node.js</span>
+                        </div>
                     </div>
                 </div>
                 <div class="portfolio-card">
@@ -157,10 +356,16 @@
                         <div class="portfolio-overlay">
                             <span class="portfolio-tag">Web Ilova</span>
                         </div>
+                        <div class="portfolio-hover-content">
+                            <span class="portfolio-view">Ko'rish →</span>
+                        </div>
                     </div>
                     <div class="portfolio-info">
                         <h3>📊 CRM tizimi</h3>
                         <p>Mijozlar bazasi, hisobotlar, avtomatik eslatmalar</p>
+                        <div class="portfolio-tags">
+                            <span>React</span><span>Node.js</span><span>MongoDB</span>
+                        </div>
                     </div>
                 </div>
                 <div class="portfolio-card">
@@ -168,10 +373,16 @@
                         <div class="portfolio-overlay">
                             <span class="portfolio-tag">Telegram Bot</span>
                         </div>
+                        <div class="portfolio-hover-content">
+                            <span class="portfolio-view">Ko'rish →</span>
+                        </div>
                     </div>
                     <div class="portfolio-info">
                         <h3>📚 Ta'lim platformasi bot</h3>
                         <p>Onlayn kurslar, testlar, sertifikat — 500+ o'quvchi</p>
+                        <div class="portfolio-tags">
+                            <span>Python</span><span>Telegram API</span><span>SQLite</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -189,6 +400,7 @@
             <div class="pricing-grid">
                 <div class="pricing-card">
                     <div class="pricing-header">
+                        <div class="pricing-icon">🌱</div>
                         <h3>Starter</h3>
                         <div class="price">300<span>ming</span></div>
                         <p>Oddiy loyihalar uchun</p>
@@ -206,6 +418,7 @@
                 <div class="pricing-card popular">
                     <div class="popular-label">⭐ Eng ommabop</div>
                     <div class="pricing-header">
+                        <div class="pricing-icon">🚀</div>
                         <h3>Professional</h3>
                         <div class="price">700<span>ming</span></div>
                         <p>Biznes uchun ideal</p>
@@ -222,6 +435,7 @@
                 </div>
                 <div class="pricing-card">
                     <div class="pricing-header">
+                        <div class="pricing-icon">💎</div>
                         <h3>Enterprise</h3>
                         <div class="price">1.5<span>mln+</span></div>
                         <p>Katta loyihalar</p>
@@ -320,6 +534,107 @@
         </div>
     </section>
 
+    <!-- FAQ -->
+    <section class="faq" id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Savol-Javob</span>
+                <h2>Ko'p so'raladigan <span class="gradient-text">savollar</span></h2>
+                <p>Javob topa olmadingizmi? Telegram orqali yozing!</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" aria-expanded="false">
+                        <span>💰 Narxlar qanday belgilanadi?</span>
+                        <div class="faq-icon"><span></span><span></span></div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Narx loyiha murakkabligi, muddat va funksional imkoniyatlarga qarab belgilanadi. Bepul
+                            konsultatsiya orqali aniq narxni kelishamiz. Yashirin to'lovlar yo'q!</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" aria-expanded="false">
+                        <span>⏱️ Loyiha qancha vaqtda tayyor bo'ladi?</span>
+                        <div class="faq-icon"><span></span><span></span></div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Oddiy loyihalar 3-5 kunda, o'rta darajadagi 5-10 kunda, murakkab loyihalar esa 2-4 haftada
+                            tayyor bo'ladi. Aniq muddatni suhbatda kelishamiz.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" aria-expanded="false">
+                        <span>🔧 Tayyor loyihani qo'llab-quvvatlaysizmi?</span>
+                        <div class="faq-icon"><span></span><span></span></div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Ha! Har bir loyihaga 1-6 oy bepul qo'llab-quvvatlash beriladi (paketga qarab). Muddatdan
+                            keyin ham arzon narxda xizmat ko'rsataman.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" aria-expanded="false">
+                        <span>💳 To'lov qanday amalga oshiriladi?</span>
+                        <div class="faq-icon"><span></span><span></span></div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>50% oldindan, 50% loyiha tayyor bo'lganda. Uzcard, Humo, Click, Payme orqali to'lash mumkin.
+                            Katta loyihalarda bosqichma-bosqich to'lov ham mavjud.</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" aria-expanded="false">
+                        <span>📱 Telegram bot nima qila oladi?</span>
+                        <div class="faq-icon"><span></span><span></span></div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Avtomatik savdo, CRM, ta'lim platformasi, o'yin, admin panel, bildirishnomalar, to'lov qabul
+                            qilish va boshqa ko'plab imkoniyatlar. Deyarli hamma narsani!</p>
+                    </div>
+                </div>
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" aria-expanded="false">
+                        <span>🌐 Hosting va domen kerakmi?</span>
+                        <div class="faq-icon"><span></span><span></span></div>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Telegram botlar uchun bepul hosting beriladi. Web saytlar uchun hosting va domen kerak —
+                            tanlash va sozlashda yordam beraman.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-bg-effects">
+                    <div class="cta-orb cta-orb-1"></div>
+                    <div class="cta-orb cta-orb-2"></div>
+                </div>
+                <div class="cta-text">
+                    <h2>Loyihangizni <span class="gradient-text">hoziroq</span> boshlang!</h2>
+                    <p>Bepul konsultatsiya oling va g'oyangizni haqiqatga aylantiring. Birinchi qadamni tashlang!</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="https://t.me/Mukhtarv" class="btn btn-primary btn-glow btn-lg" target="_blank">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="white">
+                            <path
+                                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
+                        </svg>
+                        <span>Telegram orqali yozing</span>
+                    </a>
+                    <a href="tel:+998943300041" class="btn btn-secondary btn-lg">
+                        <span>📞 Qo'ng'iroq qiling</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- CONTACT -->
     <section class="contact" id="contact">
         <div class="container">
@@ -329,19 +644,21 @@
                     <h2>Loyihangizni <span class="gradient-text">boshlaylik!</span></h2>
                     <p>Bepul konsultatsiya oling — g'oyangizni muhokama qilamiz va narxni kelishamiz.</p>
                     <div class="contact-methods">
-                        <a href="https://t.me/Mukhtarvs" class="contact-method" target="_blank">
+                        <a href="https://t.me/Mukhtarv" class="contact-method" target="_blank">
                             <div class="method-icon">📱</div>
                             <div>
                                 <strong>Telegram</strong>
-                                <span>@Mukhtarvs</span>
+                                <span>@Mukhtarv</span>
                             </div>
+                            <div class="method-arrow">→</div>
                         </a>
-                        <a href="tel:+998901234567" class="contact-method">
+                        <a href="tel:+998943300041" class="contact-method">
                             <div class="method-icon">📞</div>
                             <div>
                                 <strong>Telefon</strong>
-                                <span>+998 90 123 45 67</span>
+                                <span>+998 94 330 00 41</span>
                             </div>
+                            <div class="method-arrow">→</div>
                         </a>
                         <a href="mailto:mukhtar@dev.uz" class="contact-method">
                             <div class="method-icon">📧</div>
@@ -349,10 +666,19 @@
                                 <strong>Email</strong>
                                 <span>mukhtar@dev.uz</span>
                             </div>
+                            <div class="method-arrow">→</div>
                         </a>
+                    </div>
+                    <div class="contact-availability">
+                        <div class="availability-dot"></div>
+                        <span>Hozir online — tez javob beraman!</span>
                     </div>
                 </div>
                 <form class="contact-form" id="contactForm">
+                    <div class="form-header">
+                        <h3>💬 Buyurtma qoldiring</h3>
+                        <p>Telegramga avtomatik yuboriladi</p>
+                    </div>
                     <div class="form-group">
                         <input type="text" placeholder="Ismingiz" required id="formName">
                     </div>
@@ -371,9 +697,12 @@
                     <div class="form-group">
                         <textarea placeholder="Loyihangiz haqida qisqacha..." rows="4" id="formMessage"></textarea>
                     </div>
-                    <button type="submit" class="btn btn-primary btn-full">
+                    <button type="submit" class="btn btn-primary btn-full" id="submitBtn">
                         <span>Yuborish</span>
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                        </svg>
                     </button>
                 </form>
             </div>
@@ -384,23 +713,51 @@
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-logo">
-                    <span class="logo-icon">⚡</span> Mukhtar<span class="accent">Dev</span>
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <span class="logo-icon">⚡</span> Mukhtar<span class="accent">Dev</span>
+                    </div>
+                    <p class="footer-desc">Professional web saytlar va Telegram botlar yaratish xizmati</p>
                 </div>
-                <p>© 2025 MukhtarDev. Barcha huquqlar himoyalangan.</p>
-                <div class="footer-links">
-                    <a href="https://t.me/Mukhtarvs" target="_blank">Telegram</a>
+                <div class="footer-links-group">
+                    <h4>Sahifalar</h4>
+                    <a href="#services">Xizmatlar</a>
+                    <a href="#portfolio">Ishlarim</a>
+                    <a href="#pricing">Narxlar</a>
+                    <a href="#faq">FAQ</a>
+                </div>
+                <div class="footer-links-group">
+                    <h4>Bog'lanish</h4>
+                    <a href="https://t.me/Mukhtarv" target="_blank">Telegram</a>
                     <a href="https://github.com/Mukhtarvs" target="_blank">GitHub</a>
+                    <a href="tel:+998943300041">Telefon</a>
                 </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© <span id="currentYear"></span> MukhtarDev. Barcha huquqlar himoyalangan.</p>
+                <p class="footer-made">⚡ O'zbekistondan sevgi bilan yasaldi</p>
             </div>
         </div>
     </footer>
 
     <!-- FLOATING CTA -->
-    <a href="https://t.me/Mukhtarvs" class="floating-cta" target="_blank" id="floatingCta">
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+    <a href="https://t.me/Mukhtarv" class="floating-cta" target="_blank" id="floatingCta"
+        aria-label="Telegram orqali bog'lanish">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+            <path
+                d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z" />
+        </svg>
+        <span class="floating-tooltip">Telegram</span>
     </a>
+
+    <!-- BACK TO TOP -->
+    <button class="back-to-top" id="backToTop" aria-label="Tepaga qaytish">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 15l-6-6-6 6" />
+        </svg>
+    </button>
 
     <script src="script.js"></script>
 </body>
+
 </html>
